@@ -27,7 +27,7 @@ export function DressCode() {
           {dressCode.description}
         </p>
 
-        <p className="text-center font-display text-sm text-imperial-red/90 tracking-wide mb-8">
+        <p className="text-center text-balance font-display text-sm text-imperial-red/90 mb-8">
           {dressCode.theme}
         </p>
 

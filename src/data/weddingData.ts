@@ -186,8 +186,7 @@ export const entourage: EntourageGroup[] = [
 
 export const dressCode = {
   title: "Dress Code Guidelines",
-  theme:
-    "Chinese Formal · Modern Cheongsam / Hanfu accents · Barong · Evening Gown",
+  theme: "Chinese Formal · Modern Cheongsam / Hanfu accents · Barong Tagalog",
   description:
     "We kindly invite our guests to adorn themselves in elegant formal attire inspired by traditional Chinese and Filipino fashion. We encourage colors that symbolize prosperity, joy, and good fortune, in keeping with the spirit of our celebration.",
   colors: [

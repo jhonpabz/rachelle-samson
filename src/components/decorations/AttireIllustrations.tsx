@@ -2,11 +2,26 @@
 export function AttireIllustrations() {
   const outfits = [
     {
-      label: 'Evening gown',
+      label: 'Barong Tagalog',
       drawing: <>
-        <path fill="#C8102E" d="M43 12h5l2 10 2-10h5l3 17-7 15c5 22 16 42 34 59-21 13-53 13-74 0 18-17 29-37 34-59l-7-15z" />
-        <path fill="#8B0000" d="M47 45c-3 25-10 45-20 60l12 3c6-22 10-41 11-63zm6 0c3 26 10 47 20 60l-12 3c-6-22-10-41-11-63z" />
-        <path d="M44 43h12M46 29l4 4 4-4" fill="none" stroke="#D4AF37" strokeWidth="2" />
+        <path fill="#F6E7C5" stroke="#C8102E" strokeWidth="1.5" strokeLinejoin="round"
+          d="M39 16 20 24Q16 26 15 34L6 94l13 2 9-48-2 60q24 3 48 0l-2-60 9 48 13-2-9-60q-1-8-5-10L61 16z" />
+        <path fill="#D9BB84" d="M21 27 28 48l-9 48-4-1 8-48zm58 0-7 21 9 48 4-1-8-48z" />
+        <g fill="#FFFAE9" stroke="#C8102E" strokeLinejoin="round">
+          <path strokeWidth="1.5" d="M7 86l14 2-2 8-13-2zm86 0-14 2 2 8 13-2zM47 22h6v45l-3 3-3-3z" />
+          <path fill="#8B0000" d="M39 12h22L50 25z" />
+          <path strokeWidth="2" d="m39 12 11 12-10 7-4-13zm22 0L50 24l10 7 4-13z" />
+          <path fill="none" strokeWidth="2.5" d="M6 92l13 2m62 0 13-2M27 106q23 3 46 0" />
+        </g>
+        <g fill="#A97D39">
+          {[29, 39, 49, 59].map(y => <circle key={y} cx="50" cy={y} r="1.5" />)}
+        </g>
+        {['left', 'right'].map(side => (
+          <g key={side} transform={side === 'right' ? 'translate(100 0) scale(-1 1)' : undefined}>
+            <path fill="none" stroke="#C39C58" strokeWidth="1.3" d="M44 32v38l6 6M37 34q-6 7 0 16t1 16M28 103l22 1" />
+            <path fill="#B88940" d="M36 43q-6-1-6-7 6 2 6 7m-1 6q0-7 7-9-1 7-7 9m4 8q-7 0-8-7 6 1 8 7m-1 12q-6-2-6-8 6 2 6 8" />
+          </g>
+        ))}
       </>,
     },
     {
@@ -45,7 +60,7 @@ export function AttireIllustrations() {
   ];
 
   return (
-    <div className="grid grid-cols-2 min-[400px]:grid-cols-4 gap-x-3 gap-y-5 max-w-md mx-auto mb-8">
+    <div className="grid grid-cols-2 min-[512px]:grid-cols-4 gap-x-3 gap-y-5 max-w-md mx-auto mb-8">
       {outfits.map(({ label, drawing }) => (
         <figure key={label} className="flex flex-col items-center gap-2">
           <svg viewBox="0 0 100 120" className="h-24 sm:h-28 w-auto" aria-hidden="true">
