@@ -40,32 +40,8 @@ two hearts unite as one,
 beneath a sky filled with hope and promise.”`,
 };
 
-export const banners: BannerImage[] = [
-  {
-    id: "banner-1",
-    src: "/prenup/banner-1.jpg",
-    fallbackSrc:
-      "https://images.unsplash.com/photo-1519741497674-611481863552?w=1400&q=85",
-    alt: "Couple in elegant formal attire under soft light",
-  },
-  {
-    id: "banner-2",
-    src: "/prenup/banner-2.jpg",
-    fallbackSrc:
-      "https://images.unsplash.com/photo-1529636798458-92182e662485?w=1400&q=85",
-    alt: "Romantic outdoor prenup portrait",
-  },
-  {
-    id: "banner-3",
-    src: "/prenup/banner-3.jpg",
-    fallbackSrc:
-      "https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1400&q=85",
-    alt: "Cinematic couple portrait with warm tones",
-  },
-];
-
 // Each original has a smaller copy with the same filename in previews/.
-export const galleryPhotos: GalleryPhoto[] = [
+const prenupPhotos = [
   {
     id: "DSC09613",
     alt: "Samson and Rachelle in traditional red attire between red drapes",
@@ -115,11 +91,37 @@ export const galleryPhotos: GalleryPhoto[] = [
     portrait: true,
     position: "70%",
   },
-].map((photo) => ({
+] as const;
+
+export const galleryPhotos: GalleryPhoto[] = prenupPhotos.map((photo) => ({
   ...photo,
   src: `/prenup/${photo.id}.webp`,
   previewSrc: `/prenup/previews/${photo.id}.webp`,
 }));
+
+// Banner crops are independent of the carousel's framing and display order.
+function bannerPhoto(id: (typeof prenupPhotos)[number]["id"], position: string) {
+  const photo = galleryPhotos.find((item) => item.id === id)!;
+  return { ...photo, position };
+}
+
+export const banners: BannerImage[] = [
+  {
+    main: bannerPhoto("DSC09663", "20% 32%"),
+    wideSrc: "/prenup/banners/DSC09663.webp",
+  },
+  {
+    main: bannerPhoto("DSC09594", "57% 8%"),
+    sides: [
+      bannerPhoto("DSC09585", "50% 54%"),
+      bannerPhoto("DSC09614", "43% 28%"),
+    ],
+  },
+  {
+    main: bannerPhoto("DSC09695", "50% 62%"),
+    wideSrc: "/prenup/banners/DSC09695.webp",
+  },
+];
 
 export const timeline: TimelineItem[] = [
   {

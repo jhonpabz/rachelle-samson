@@ -15,23 +15,20 @@ export interface RsvpFormErrors {
   noPlusOne?: string;
 }
 
-export interface BannerImage {
-  id: string;
-  /** Local path e.g. "/prenup/banner-1.jpg" */
-  src: string;
-  /** Unsplash fallback */
-  fallbackSrc: string;
-  alt: string;
-}
-
 export interface GalleryPhoto {
   id: string;
   src: string;
   previewSrc: string;
   alt: string;
   portrait?: boolean;
-  /** Horizontal focal point for narrow frames. */
+  /** CSS object-position for the current crop. */
   position?: string;
+}
+
+export interface BannerImage {
+  main: GalleryPhoto;
+  wideSrc?: string;
+  sides?: [GalleryPhoto, GalleryPhoto];
 }
 
 export interface TimelineItem {

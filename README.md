@@ -9,7 +9,7 @@ A production-ready, mobile-first wedding RSVP web application built as a long-fo
 - **Prenup Gallery** — swipeable photo carousel with glass previews, keyboard navigation, and a full-screen viewer
 - Schedule timeline, Entourage, Dress Code, Gift / Angbao guide
 - Fully controlled, validated RSVP form (Filipino labels + no-plus-one acknowledgment)
-- Local images under `public/prenup/` with Unsplash fallbacks for banners
+- Local WebP photos for the gallery and all three section dividers
 - Framer Motion scroll-triggered fade-ins and subtle floating effects
 - Fully responsive (mobile-first) and accessible
 
@@ -39,7 +39,7 @@ src/
 ├── components/
 │   ├── Envelope.tsx        # Red packet opening experience
 │   ├── Hero.tsx            # Monogram + names + date
-│   ├── BannerImage.tsx     # Full-width prenup dividers + onError fallback
+│   ├── BannerImage.tsx     # Responsive prenup dividers with optional side portraits
 │   ├── Gallery.tsx         # Prenup carousel + lightbox
 │   ├── SectionCard.tsx     # Reusable parchment card with gold filigree
 │   ├── WelcomeCard.tsx     # Love story / welcome message
@@ -61,14 +61,14 @@ src/
 ## Adding Personal Prenup Photos
 
 1. Place the original WebP in `public/prenup/` and a smaller WebP with the same filename in `public/prenup/previews/`. The current previews measure 1536 pixels along their longest edge.
-2. Add the filename without the extension and an image description to `galleryPhotos` in `src/data/weddingData.ts`. The array sets the display order.
+2. Add the filename without the extension and an image description to `prenupPhotos` in `src/data/weddingData.ts`. The array sets the gallery order.
 3. Set `portrait: true` for vertical photos. For off-center subjects, set `position` to the horizontal focal point for narrow screens.
 
 ```ts
 { id: "DSC09663", alt: "Samson and Rachelle beside the piano", position: "34%" }
 ```
 
-The carousel uses the original if a preview is missing. Banners use `banner-1.jpg`, `banner-2.jpg`, and `banner-3.jpg` in `public/prenup/` and fall back to Unsplash.
+The `banners` array selects the photos between sections by ID. Each `bannerPhoto` sets a horizontal and vertical focal point. Optional `sides` appear at 768 pixels and wider. For a full-width photo, set `wideSrc` to a 2400-pixel-wide WebP in `public/prenup/banners/`. The gallery and dividers use the local original if a smaller copy is unavailable.
 
 ## Color Theme
 
