@@ -6,10 +6,10 @@ A production-ready, mobile-first wedding RSVP web application built as a long-fo
 
 - **Interactive Red Envelope (Hongbao)** landing with 3D flip/unseal animation
 - Continuous vertical story layout with alternating parchment cards and full-width prenup banners
-- **Prenup Gallery** — responsive photo grid with lightbox, keyboard navigation, and Unsplash fallbacks
+- **Prenup Gallery** — swipeable photo carousel with glass previews, keyboard navigation, and a full-screen viewer
 - Schedule timeline, Entourage, Dress Code, Gift / Angbao guide
 - Fully controlled, validated RSVP form (Filipino labels + no-plus-one acknowledgment)
-- Local image support under `public/prenup/` with graceful Unsplash fallbacks
+- Local images under `public/prenup/` with Unsplash fallbacks for banners
 - Framer Motion scroll-triggered fade-ins and subtle floating effects
 - Fully responsive (mobile-first) and accessible
 
@@ -40,7 +40,7 @@ src/
 │   ├── Envelope.tsx        # Red packet opening experience
 │   ├── Hero.tsx            # Monogram + names + date
 │   ├── BannerImage.tsx     # Full-width prenup dividers + onError fallback
-│   ├── Gallery.tsx         # Prenup photo grid + lightbox
+│   ├── Gallery.tsx         # Prenup carousel + lightbox
 │   ├── SectionCard.tsx     # Reusable parchment card with gold filigree
 │   ├── WelcomeCard.tsx     # Love story / welcome message
 │   ├── Timeline.tsx        # Schedule of events
@@ -60,18 +60,15 @@ src/
 
 ## Adding Personal Prenup Photos
 
-1. Place images in `public/prenup/`  
-   - Banners: `banner-1.jpg`, `banner-2.jpg`, `banner-3.jpg`  
-   - Gallery: `gallery-1.jpg` … `gallery-6.jpg`
-2. Open `src/data/weddingData.ts`
-3. Update each `src` to the local path (keep `fallbackSrc`)
+1. Place the original WebP in `public/prenup/` and a smaller WebP with the same filename in `public/prenup/previews/`. The current previews measure 1536 pixels along their longest edge.
+2. Add the filename without the extension and an image description to `galleryPhotos` in `src/data/weddingData.ts`. The array sets the display order.
+3. Set `portrait: true` for vertical photos. For off-center subjects, set `position` to the horizontal focal point for narrow screens.
 
 ```ts
-src: "/prenup/gallery-1.jpg",
-fallbackSrc: "https://images.unsplash.com/..."
+{ id: "DSC09663", alt: "Samson and Rachelle beside the piano", position: "34%" }
 ```
 
-`BannerImage` and `Gallery` automatically fall back to Unsplash if a local file is missing.
+The carousel uses the original if a preview is missing. Banners use `banner-1.jpg`, `banner-2.jpg`, and `banner-3.jpg` in `public/prenup/` and fall back to Unsplash.
 
 ## Color Theme
 

@@ -26,12 +26,12 @@ export interface BannerImage {
 
 export interface GalleryPhoto {
   id: string;
-  /** Local path e.g. "/prenup/gallery-1.jpg" */
   src: string;
-  /** High-quality Unsplash fallback when local file is missing */
-  fallbackSrc: string;
+  previewSrc: string;
   alt: string;
-  caption?: string;
+  portrait?: boolean;
+  /** Horizontal focal point for narrow frames. */
+  position?: string;
 }
 
 export interface TimelineItem {

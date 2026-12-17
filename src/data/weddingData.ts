@@ -9,7 +9,7 @@ import type {
 /* ──────────────────────────────────────────────────────────────
    WEDDING CONTENT CONFIGURATION
    Edit names, dates, venues, entourage, and image paths here.
-   Local images live in public/prenup/ — keep fallbackSrc always.
+   Local images live in public/prenup/.
    ────────────────────────────────────────────────────────────── */
 
 export const couple = {
@@ -64,61 +64,62 @@ export const banners: BannerImage[] = [
   },
 ];
 
-/**
- * Prenup gallery grid.
- * Place personal photos in public/prenup/ (e.g. gallery-1.jpg …)
- * and update `src` while keeping `fallbackSrc` for graceful fallback.
- */
+// Each original has a smaller copy with the same filename in previews/.
 export const galleryPhotos: GalleryPhoto[] = [
   {
-    id: "g1",
-    src: "/prenup/gallery-1.jpg",
-    fallbackSrc:
-      "https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=85",
-    alt: "Couple in elegant formal attire",
-    caption: "Together forever",
+    id: "DSC09613",
+    alt: "Samson and Rachelle in traditional red attire between red drapes",
   },
   {
-    id: "g2",
-    src: "/prenup/gallery-2.jpg",
-    fallbackSrc:
-      "https://images.unsplash.com/photo-1529636798458-92182e662485?w=900&q=85",
-    alt: "Romantic outdoor portrait",
-    caption: "A moment of pure joy",
+    id: "DSC09594",
+    alt: "Samson and Rachelle holding baskets of red and peach flowers",
+    position: "55%",
   },
   {
-    id: "g3",
-    src: "/prenup/gallery-3.jpg",
-    fallbackSrc:
-      "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=900&q=85",
-    alt: "Bride and groom holding hands",
-    caption: "Hand in hand",
+    id: "DSC09585",
+    alt: "Samson holding a folding fan among baskets of flowers",
+    portrait: true,
   },
   {
-    id: "g4",
-    src: "/prenup/gallery-4.jpg",
-    fallbackSrc:
-      "https://images.unsplash.com/photo-1606800052052-a08af7148866?w=900&q=85",
-    alt: "Elegant wedding portrait in warm tones",
-    caption: "Love in bloom",
+    id: "DSC09614",
+    alt: "Rachelle in a red embroidered gown and gold headdress",
   },
   {
-    id: "g5",
-    src: "/prenup/gallery-5.jpg",
-    fallbackSrc:
-      "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=900&q=85",
-    alt: "Couple walking together",
-    caption: "Our journey begins",
+    id: "DSC09656",
+    alt: "Rachelle in her white gown beside Samson in a black tuxedo",
+    position: "28%",
   },
   {
-    id: "g6",
-    src: "/prenup/gallery-6.jpg",
-    fallbackSrc:
-      "https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=900&q=85",
-    alt: "Close-up romantic moment",
-    caption: "Eternal promise",
+    id: "DSC09663",
+    alt: "Samson and Rachelle standing arm in arm beside a piano",
+    position: "34%",
   },
-];
+  {
+    id: "DSC09670",
+    alt: "Rachelle holding her bouquet in front of the arched windows",
+    position: "39%",
+  },
+  {
+    id: "DSC09699",
+    alt: "Samson adjusting his sunglasses in a vaulted doorway",
+    portrait: true,
+  },
+  {
+    id: "DSC09695",
+    alt: "Samson and Rachelle leaning in for a kiss under a chandelier",
+    portrait: true,
+  },
+  {
+    id: "DSC09675",
+    alt: "Samson gazing down at Rachelle in soft window light",
+    portrait: true,
+    position: "70%",
+  },
+].map((photo) => ({
+  ...photo,
+  src: `/prenup/${photo.id}.webp`,
+  previewSrc: `/prenup/previews/${photo.id}.webp`,
+}));
 
 export const timeline: TimelineItem[] = [
   {
