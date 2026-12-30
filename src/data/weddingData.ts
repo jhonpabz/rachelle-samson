@@ -220,10 +220,10 @@ export const entourage: EntourageGroup[] = [
       {
         roles: ["Bridesmaids", "Groomsmen"],
         pairs: [
+          ["Rexie Murro", "James Pimentel"],
           ["Zeah Flor Pacatang", "Zion Paul Llamela"],
           ["Reziah Piedad", "Ammiel Cui"],
           ["Charisse Lloren", "John Philip Geraldizo"],
-          ["Rexie Murro", "James Pimentel"],
           ["Zyan Piedad", "Arth Luke Madelo"],
           ["Thressiah Rodriguez", "Jemuel P. Cui"],
           ["Zairah Kieth Pacatang", "Richmond Murro"],
