@@ -5,6 +5,7 @@ import { Hero } from './components/Hero';
 import { BannerImage } from './components/BannerImage';
 import { WelcomeCard } from './components/WelcomeCard';
 import { Gallery } from './components/Gallery';
+import { WeddingVerse } from './components/WeddingVerse';
 import { Timeline } from './components/Timeline';
 import { Entourage } from './components/Entourage';
 import { DressCode } from './components/DressCode';
@@ -48,6 +49,8 @@ export default function App() {
 
             {/* 4. Prenup Gallery */}
             <Gallery />
+
+            <WeddingVerse />
 
             {/* 5. Schedule of Events (Timeline) */}
             <Timeline />

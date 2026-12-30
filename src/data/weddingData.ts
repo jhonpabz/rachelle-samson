@@ -123,6 +123,15 @@ export const banners: BannerImage[] = [
   },
 ];
 
+export const weddingVerse = {
+  lines: [
+    "So they are no longer two,\nbut one flesh.",
+    "Therefore what God has\njoined together",
+    "let no one separate.",
+  ],
+  reference: "Matthew 19:6",
+};
+
 export const timeline: TimelineItem[] = [
   {
     id: "assembly",
