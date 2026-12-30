@@ -44,7 +44,7 @@ export interface EntourageGroup {
   id: string;
   title: string;
   subtitle?: string;
-  members: string[];
+  members: (string | [string, string])[];
 }
 
 export interface ColorSwatch {

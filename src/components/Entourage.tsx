@@ -42,6 +42,7 @@ export function Entourage() {
         {entourage.map((group, groupIndex) => {
           // Alternate red / parchment cards for visual rhythm
           const variant = groupIndex % 2 === 0 ? 'red' : 'parchment';
+          const isPrincipal = group.id === 'principal';
 
           return (
             <SectionCard key={group.id} variant={variant}>
@@ -75,15 +76,28 @@ export function Entourage() {
                   />
                 </header>
 
-                <ul className="space-y-2.5 text-center">
+                <ul
+                  className={isPrincipal
+                    ? 'divide-y divide-gold/20 text-center font-serif text-[17px] sm:text-lg leading-snug text-[#FFF8E7]'
+                    : `space-y-2.5 text-center text-[15px] sm:text-base leading-relaxed ${variant === 'red' ? 'text-gold/90' : 'text-ink'}`
+                  }
+                >
                   {group.members.map((member) => (
                     <li
-                      key={member}
-                      className={`text-[15px] sm:text-base leading-relaxed ${
-                        variant === 'red' ? 'text-gold/90' : 'text-ink'
-                      }`}
+                      key={Array.isArray(member) ? member.join(' & ') : member}
+                      className={isPrincipal ? 'py-3 first:pt-0 last:pb-0 text-balance' : undefined}
                     >
-                      {member}
+                      {Array.isArray(member) ? (
+                        <div className="grid items-center sm:grid-cols-[1fr_auto_1fr] sm:gap-4">
+                          <span className="sm:text-right">{member[0]}</span>
+                          <span className="flex items-center justify-center gap-2 text-lg italic leading-none text-gold">
+                            <span className="h-px w-6 bg-gold/40 sm:hidden" />
+                            &amp;
+                            <span className="h-px w-6 bg-gold/40 sm:hidden" />
+                          </span>
+                          <span className="sm:text-left">{member[1]}</span>
+                        </div>
+                      ) : member}
                     </li>
                   ))}
                 </ul>
