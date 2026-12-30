@@ -310,9 +310,21 @@ export const dressCode = {
 
 export const giftGuide = {
   title: "Gift Guide & Reminders",
+  thanks: "Your presence and blessings mean the world to us.",
   angbaoNote:
-    "In Chinese tradition, the red envelope (Angbao/Hongbao) symbolizes love, good fortune, and blessings for a prosperous future. As we begin this beautiful new chapter together, should you wish to give us a gift, a monetary gift in a red envelope or you may scanned the QR code below for our bank details, would be lovingly appreciated. Your presence and blessings on our special day mean the world to us.",
-  reminders: [],
+    "In Chinese tradition, a red envelope (angbao) symbolizes love, good fortune, and prosperity. If you wish to give a gift, we would be grateful for a red envelope or a transfer through GCash or Metrobank.",
+  paymentOptions: [
+    {
+      name: "GCash",
+      recipient: "SA***N P.",
+      qr: "/gifts/gcash-qr.png",
+    },
+    {
+      name: "Metrobank",
+      recipient: "Rachelle · •••• 1062",
+      qr: "/gifts/metrobank-qr.png",
+    },
+  ],
 };
 
 export const rsvpCopy = {
