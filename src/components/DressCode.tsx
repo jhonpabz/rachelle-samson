@@ -31,22 +31,20 @@ export function DressCode() {
           {dressCode.theme}
         </p>
 
-        {/* Color swatches with gold rings */}
-        <div className="flex flex-wrap justify-center gap-5 sm:gap-8 mb-8">
+        <ul aria-label="Dress code colors" className="mx-auto mb-8 grid max-w-sm grid-cols-4">
           {dressCode.colors.map((swatch) => (
-            <div key={swatch.hex} className="flex flex-col items-center gap-2">
-              <div
-                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-gold shadow-md ring-2 ring-gold/30"
+            <li key={swatch.name} className="flex flex-col items-center gap-2">
+              <span
+                aria-hidden="true"
+                className={`size-10 sm:size-14 rounded-full shadow-sm ${swatch.name === 'White' ? 'border border-ink' : ''}`}
                 style={{ backgroundColor: swatch.hex }}
-                title={swatch.name}
-                aria-label={swatch.name}
               />
-              <span className="text-xs text-ink-muted tracking-wide">
+              <span className="font-display text-[11px] sm:text-xs font-semibold uppercase tracking-wide text-ink">
                 {swatch.name}
               </span>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
 
         <AttireIllustrations />
 

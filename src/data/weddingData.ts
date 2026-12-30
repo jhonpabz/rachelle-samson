@@ -300,9 +300,10 @@ export const dressCode = {
   description:
     "We kindly invite our guests to adorn themselves in elegant formal attire inspired by traditional Chinese and Filipino fashion. We encourage colors that symbolize prosperity, joy, and good fortune, in keeping with the spirit of our celebration.",
   colors: [
-    { name: "Imperial Red", hex: "#C8102E" },
-    { name: "Luminous Gold", hex: "#FFD700" },
-    { name: "Deep Crimson", hex: "#8B0000" },
+    { name: "White", hex: "#FFFFFF" },
+    { name: "Gold", hex: "#D4AF37" },
+    { name: "Red", hex: "#EF0000" },
+    { name: "Burgundy", hex: "#800020" },
   ] as ColorSwatch[],
   avoidNote: `To complement the vibrant and joyful spirit of the celebration, female guests are kindly requested to refrain from wearing plain black or all-white attire and are encouraged to wear red or red with a touch of gold. Male guests are kindly requested to refrain from wearing red, as this color is reserved for the groom. ( We encourage everyone to embrace colors that reflect the beauty, warmth, and festive elegance of this special occasion.)`,
 };
