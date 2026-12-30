@@ -194,22 +194,93 @@ export const entourage: EntourageGroup[] = [
   {
     id: "secondary",
     title: "Secondary Sponsors",
-    members: [
-      "Candle — Ana & Miguel Torres",
-      "Veil — Sofia & Diego Ramirez",
-      "Cord — Isabella & Marco Santos",
+    sections: [
+      {
+        role: "Candle Lighting",
+        sponsors: ["Mr. Raian Olaguer", "Mrs. Charmaigne Catherine Olaguer"],
+      },
+      {
+        role: "Veil",
+        sponsors: ["Jomarjhon Geraldizo", "Mrs. Jessa Geraldizo"],
+      },
+      {
+        role: "Cord",
+        sponsors: ["Mr. Joseph Pacatang", "Floremuel Pacatang"],
+      },
     ],
   },
   {
     id: "bridal-party",
     title: "Bridal Party",
-    members: [
-      "Best Man — Luis dela Cruz",
-      "Maid of Honor — Camila Santos",
-      "Groomsmen — Paolo, Andre, Raphael",
-      "Bridesmaids — Julia, Bianca, Elena",
-      "Flower Girls — Little Mia & Ava",
-      "Ring Bearer — Little Noah",
+    sections: [
+      {
+        roles: ["Maid of Honor", "Best Man"],
+        pairs: [["Dara Kezia Pacatang", "Raul Murro Jr."]],
+      },
+      {
+        roles: ["Bridesmaids", "Groomsmen"],
+        pairs: [
+          ["Zeah Flor Pacatang", "Zion Paul Llamela"],
+          ["Reziah Piedad", "Ammiel Cui"],
+          ["Charisse Lloren", "John Philip Geraldizo"],
+          ["Rexie Murro", "James Pimentel"],
+          ["Zyan Piedad", "Arth Luke Madelo"],
+          ["Thressiah Rodriguez", "Jemuel P. Cui"],
+          ["Zairah Kieth Pacatang", "Richmond Murro"],
+        ],
+      },
+    ],
+  },
+  {
+    id: "little-entourage",
+    title: "Little Entourage",
+    sections: [
+      {
+        roles: ["Little Bride", "Little Groom"],
+        pairs: [["Rexia Murro", "Jasp Olaguer"]],
+      },
+      {
+        columns: [
+          { role: "Bible Bearer", names: ["Ezekiel Senogaya"] },
+          { role: "Coin Bearer", names: ["Joash Malate"] },
+          { role: "Ring Bearer", names: ["Jid Mc Raign Olaguer"] },
+        ],
+      },
+      {
+        columns: [
+          {
+            role: "Flower Girls",
+            names: ["Cahra Olaguer", "Zannah Riya Pacatang", "Scarlet Efren", "Cailyn Cañaveras"],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "ceremony",
+    title: "Ceremony & Reception",
+    sections: [
+      {
+        columns: [
+          { role: "Master of Ceremonies", names: ["Mrs. Norie Malate"] },
+          { role: "Officiating Minister", names: ["Rev. Paterno G. Galos"] },
+        ],
+      },
+      {
+        columns: [{ role: "Pianist", names: ["Jhay L. Suan"] }],
+      },
+      {
+        columns: [
+          {
+            role: "Singers",
+            names: ["Arth Gabriel Madelo", "Emely Lascay", "Rhoda Mae Cahagna-an", "Romabel Saludo"],
+          },
+          {
+            role: "Usherettes",
+            names: ["Jamaica Moril", "Ethel Joy Galo", "Kristine Joy Galo", "Moneysha Geraldizo", "Jovy Moril"],
+          },
+        ],
+      },
     ],
   },
 ];

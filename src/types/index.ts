@@ -40,12 +40,18 @@ export interface TimelineItem {
   icon: 'assembly' | 'ceremony' | 'reception';
 }
 
-export interface EntourageGroup {
+export type Sponsor = string | [string, string];
+
+export type EntourageSection =
+  | { role: string; sponsors: [string, string] }
+  | { roles: [string, string]; pairs: [string, string][] }
+  | { columns: { role: string; names: string[] }[] };
+
+export type EntourageGroup = {
   id: string;
   title: string;
   subtitle?: string;
-  members: (string | [string, string])[];
-}
+} & ({ members: Sponsor[] } | { sections: EntourageSection[] });
 
 export interface ColorSwatch {
   name: string;
