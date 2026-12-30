@@ -75,10 +75,11 @@ function TimelineRow({
   index: number;
 }) {
   const Icon = iconMap[item.icon];
+  const [clock, period] = item.time.split(' ');
 
   return (
     <motion.li
-      className="relative flex gap-4 sm:gap-5 pb-10 last:pb-0"
+      className="relative flex gap-4 sm:gap-5 pb-8 last:pb-0"
       initial={{ opacity: 0, x: -12 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
@@ -89,10 +90,21 @@ function TimelineRow({
         <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
       </div>
 
-      <div className="flex-1 pt-0.5">
-        <p className="font-display text-gold text-sm tracking-wider mb-0.5">
-          {item.time}
-        </p>
+      <div className="flex-1">
+        <div className="mb-1 flex min-h-10 items-center gap-3 sm:min-h-12">
+          <p className="flex items-center gap-2 whitespace-nowrap font-serif text-3xl leading-none font-bold lining-nums tabular-nums text-[#6B0A18] sm:text-[2.125rem]">
+            {clock}{' '}
+            <span className="inline-grid h-7 min-w-8 place-items-center rounded-[3px] bg-[#A00D24] px-1.5 text-sm leading-none text-cream outline outline-offset-[-3px] outline-[#f5d68c] sm:h-8 sm:min-w-9 sm:text-base">
+              {period}
+            </span>
+          </p>
+          <span aria-hidden="true" className="flex flex-1 items-center text-[#BD8B31]">
+            <svg width="32" height="14" viewBox="0 0 32 14" fill="none" stroke="currentColor">
+              <path d="M0 7h9V4H4v7h10V1h13v9h-5V7h10M14 7v6h5V4h8" />
+            </svg>
+            <span className="h-px flex-1 bg-linear-to-r from-current to-transparent" />
+          </span>
+        </div>
         <h3 className="font-display text-lg sm:text-xl text-imperial-red mb-1.5">
           {item.title}
         </h3>

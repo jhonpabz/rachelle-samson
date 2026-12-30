@@ -100,7 +100,10 @@ export const galleryPhotos: GalleryPhoto[] = prenupPhotos.map((photo) => ({
 }));
 
 // Banner crops are independent of the carousel's framing and display order.
-function bannerPhoto(id: (typeof prenupPhotos)[number]["id"], position: string) {
+function bannerPhoto(
+  id: (typeof prenupPhotos)[number]["id"],
+  position: string,
+) {
   const photo = galleryPhotos.find((item) => item.id === id)!;
   return { ...photo, position };
 }
@@ -246,7 +249,7 @@ export const entourage: EntourageGroup[] = [
     sections: [
       {
         roles: ["Little Bride", "Little Groom"],
-        pairs: [["Rexia Murro", "Jasp Olaguer"]],
+        pairs: [["Rexia Pimentel", "Jasp Olaguer"]],
       },
       {
         columns: [
@@ -259,7 +262,12 @@ export const entourage: EntourageGroup[] = [
         columns: [
           {
             role: "Flower Girls",
-            names: ["Cahra Olaguer", "Zannah Riya Pacatang", "Scarlet Efren", "Cailyn Cañaveras"],
+            names: [
+              "Cahra Olaguer",
+              "Zannah Riya Pacatang",
+              "Scarlet Efren",
+              "Cailyn Cañaveras",
+            ],
           },
         ],
       },
@@ -282,11 +290,22 @@ export const entourage: EntourageGroup[] = [
         columns: [
           {
             role: "Singers",
-            names: ["Arth Gabriel Madelo", "Emely Lascay", "Rhoda Mae Cahagna-an", "Romabel Saludo"],
+            names: [
+              "Arth Gabriel Madelo",
+              "Emely Lascay",
+              "Rhoda Mae Cahagna-an",
+              "Romabel Saludo",
+            ],
           },
           {
             role: "Usherettes",
-            names: ["Jamaica Moril", "Ethel Joy Galo", "Kristine Joy Galo", "Moneysha Geraldizo", "Jovy Moril"],
+            names: [
+              "Jamaica Moril",
+              "Ethel Joy Galo",
+              "Kristine Joy Galo",
+              "Moneysha Geraldizo",
+              "Jovy Moril",
+            ],
           },
         ],
       },
