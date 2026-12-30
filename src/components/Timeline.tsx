@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Clock, Church, PartyPopper } from 'lucide-react';
+import { Clock, Church, MapPin, PartyPopper } from 'lucide-react';
 import { SectionCard } from './SectionCard';
 import { timeline } from '../data/weddingData';
 import type { TimelineItem } from '../types';
@@ -96,6 +96,18 @@ function TimelineRow({
         <h3 className="font-display text-lg sm:text-xl text-imperial-red mb-1.5">
           {item.title}
         </h3>
+        {item.venueLink && (
+          <a
+            href={item.venueLink.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 rounded-md py-1 text-sm sm:text-[15px] font-semibold text-imperial-red underline decoration-gold underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-imperial-red"
+          >
+            <MapPin size={17} className="shrink-0" aria-hidden="true" />
+            <span>{item.venueLink.name}</span>
+            <span className="sr-only"> (opens Google Maps in a new tab)</span>
+          </a>
+        )}
         <p className="text-ink-muted text-sm sm:text-[15px] leading-relaxed">
           {item.description}
         </p>

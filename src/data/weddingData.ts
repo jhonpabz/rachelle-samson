@@ -19,7 +19,7 @@ export const couple = {
   tagline: "Two Hearts, One Love. One Beautiful New Beginning.",
   date: "06 February 2027",
   dateEnglish: "February 06, 2027",
-  ceremonyStartsAt: "2027-02-06T08:30:00+08:00",
+  ceremonyStartsAt: "2027-02-06T13:00:00+08:00",
   dayOfWeek: "Saturday",
 };
 
@@ -126,7 +126,7 @@ export const banners: BannerImage[] = [
 export const timeline: TimelineItem[] = [
   {
     id: "assembly",
-    time: "7:30 AM",
+    time: "12 NN",
     title: "The Gathering of Guests",
     description:
       "A warm welcome as we prepare for this beautiful celebration of love.",
@@ -134,17 +134,20 @@ export const timeline: TimelineItem[] = [
   },
   {
     id: "ceremony",
-    time: "8:30 AM",
+    time: "1:00 PM",
     title: "The Sacred Union",
-    description:
-      "Holy Matrimony at P-Silangan Poblacion Tubod Surigao del Norte",
+    venueLink: {
+      name: "United Pentecostal Church Tubod",
+      url: "https://maps.app.goo.gl/FknLevnzUXdpJYjb7?g_st=ic",
+    },
+    description: "P-Silangan Poblacion Tubod Surigao del Norte",
     icon: "ceremony",
   },
   {
     id: "reception",
-    time: "12 NN",
+    time: "4:30 PM",
     title: "Celebration Reception",
-    description: "",
+    description: "Poblacion Tubod Gymnasium",
     icon: "reception",
   },
 ];

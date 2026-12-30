@@ -85,7 +85,7 @@ export function WeddingCountdown() {
             {remaining > 0 ? 'LEFT BEFORE THE WEDDING!' : 'THE WAIT IS OVER!'}
           </p>
           <p className="mt-4 text-xs tracking-wide text-ink-muted">
-            <time dateTime={couple.ceremonyStartsAt}>{couple.dateEnglish} · 8:30 AM (Philippine time)</time>
+            <time dateTime={couple.ceremonyStartsAt}>{couple.dateEnglish} · 1:00 PM (Philippine time)</time>
           </p>
           <div aria-hidden="true" className="mx-auto my-8 flex items-center justify-center gap-4 text-gold-dark">
             <span className="h-px w-16 bg-gold-dark/50" />

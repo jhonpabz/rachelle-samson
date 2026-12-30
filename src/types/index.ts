@@ -36,6 +36,7 @@ export interface TimelineItem {
   time: string;
   title: string;
   description: string;
+  venueLink?: { name: string; url: string };
   icon: 'assembly' | 'ceremony' | 'reception';
 }
 
