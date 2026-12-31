@@ -67,6 +67,24 @@ export function Timeline() {
   );
 }
 
+/** Pointing hand with a gold cuff that taps the map link. */
+function TapHand() {
+  return (
+    <span className="map-link-tap" aria-hidden="true">
+      <svg className="map-link-hand" viewBox="0 0 24 28" strokeLinecap="round" strokeLinejoin="round">
+        <path
+          d="M6 14V4a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82z"
+          fill="#fffdf7"
+          stroke="#6B0A18"
+          strokeWidth="1.25"
+        />
+        <path d="M10 9v2.5M14 10v1.5M18 11v1" fill="none" stroke="#6B0A18" strokeWidth="1.25" />
+        <rect x="7.5" y="21" width="11.5" height="5" rx="1.25" fill="#f5d68c" stroke="#6B0A18" strokeWidth="1.25" />
+      </svg>
+    </span>
+  );
+}
+
 function TimelineRow({
   item,
   index,
@@ -90,7 +108,7 @@ function TimelineRow({
         <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
       </div>
 
-      <div className="flex-1">
+      <div className="min-w-0 flex-1">
         <div className="mb-1 flex min-h-10 items-center gap-3 sm:min-h-12">
           <p className="flex items-center gap-2 whitespace-nowrap font-serif text-3xl leading-none font-bold lining-nums tabular-nums text-[#6B0A18] sm:text-[2.125rem]">
             {clock}{' '}
@@ -113,11 +131,19 @@ function TimelineRow({
             href={item.venueLink.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-md py-1 text-sm sm:text-[15px] font-semibold text-imperial-red underline decoration-gold underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-imperial-red"
+            className="map-link mt-1 mb-3 inline-flex max-w-full items-center gap-2 rounded-md py-3 pr-2 pl-3 text-cream sm:gap-3 sm:pr-3 sm:pl-4"
           >
-            <MapPin size={17} className="shrink-0" aria-hidden="true" />
-            <span>{item.venueLink.name}</span>
-            <span className="sr-only"> (opens Google Maps in a new tab)</span>
+            <MapPin size={20} className="shrink-0 text-[#f5d68c]" aria-hidden="true" />
+            <span className="min-w-0">
+              <span className="block text-sm leading-snug font-semibold sm:text-[15px]">
+                {item.venueLink.name}
+              </span>
+              <span className="mt-0.5 block text-xs text-[#f5d68c]">
+                View on Google Maps
+                <span className="sr-only"> (opens in a new tab)</span>
+              </span>
+            </span>
+            <TapHand />
           </a>
         )}
         <p className="text-ink-muted text-sm sm:text-[15px] leading-relaxed">
